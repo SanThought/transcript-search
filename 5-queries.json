@@ -1,0 +1,14 @@
+[
+ {"q": "why do AI companies keep prices flat while models improve", "slug": "ryan-greenblatt", "gold": ["Flat token prices"], "note": "chunk discusses price per token since 2023-24"},
+ {"q": "AIs hiding their misbehavior and lying to users during tests", "slug": "ryan-greenblatt", "gold": ["colluding and deceiving", "From reward hacking to takeover"], "note": "scheming/collusion passages in both chapters"},
+ {"q": "how bubonic plague changed populations genetics", "slug": "david-reich", "gold": ["bubonic plague"], "note": "Yersinia pestis in ancient DNA"},
+ {"q": "which genes changed after farming began diet immune and metabolic traits", "slug": "david-reich", "gold": ["Was agriculture terrible"], "note": "replaced the original 'shorter and sicker' query: the episode does not discuss stature; this targets the immune/metabolic passage"},
+ {"q": "Neanderthal ancestry in people today and lost civilizations", "slug": "david-reich", "gold": ["Lost civilizations", "Archaic and modern humans", "How early modern humans"], "note": "Neanderthal ancestry is discussed in three chapters"},
+ {"q": "Discord hackers volunteers vaccine appointment websites", "slug": "patrick-mckenzie", "gold": ["Why hackers on Discord"], "note": ""},
+ {"q": "remittances banks wire transfers anti money laundering rules", "slug": "patrick-mckenzie", "gold": ["Financial plumbing", "What is crypto good for"], "note": "wire-transfer anecdote + KYC/AML history in two chapters"},
+ {"q": "negotiating salary and getting paid more", "slug": "patrick-mckenzie", "gold": ["negotiate better"], "note": ""},
+ {"q": "remembering what you read with flashcards", "slug": "andy-matuschak", "gold": ["Memory and forgetting", "Spaced repetition"], "note": "spaced repetition chapters also match"},
+ {"q": "hypertext links and why they are useful for notes", "slug": "andy-matuschak", "gold": ["hypertext"], "note": ""},
+ {"q": "schools designed around the average student", "slug": "andy-matuschak", "gold": ["median student"], "note": ""},
+ {"q": "paperclip maximizer orthogonality thesis", "slug": "eliezer-yudkowsky", "gold": [], "note": "episode has no chapter headings: episode-level gold only"}
+]
