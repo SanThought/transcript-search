@@ -1,22 +1,21 @@
-# E2 (2026-11-14): full-length text, chapter-level citations, harder queries
+# E2 (2026-11-14): full-length text, chapter-level citations, first BM25 test - PRELIMINARY
 
-Supersedes the E1 caveats on truncation and timestamps. E1 only covered the first 45 min because the fetch tool cuts pages at about 50k characters.
+Status: preliminary and partly superseded by E3 (e3-validated-gold-and-dense-comparison.md). Kept for the record, with two corrections listed at the bottom.
 
 ## Complete text
-- The public Substack JSON of each episode page (`https://www.dwarkesh.com/api/v1/posts/<slug>`, field `body_html`) has the whole transcript (e.g. 143k characters for ryan-greenblatt). Read with one same-origin fetch per episode from a browser page on dwarkesh.com, a few seconds apart, 5 requests in total, public content only.
-- Raw transcripts are Dwarkesh's content and are kept out of the repo. The paragraph list is stored locally as `full_<slug>.json` (list of "P|text" / "H|text").
+- E1 only covered the first ~45 min of each episode because the fetch tool cuts pages at about 50k characters.
+- The public Substack JSON of each episode page (https://www.dwarkesh.com/api/v1/posts/<slug>, field body_html) has the whole transcript (e.g. 143k characters for ryan-greenblatt). scripts/fetch_dwarkesh.py reads it, one request per episode, 3 s apart.
+- Raw transcripts are Dwarkesh's content and are not in this repo; rebuild them with the script.
 
 ## Citations
-- Inside the transcript, chapter headings carry the chapter start time ("00:34:02 - title"). A chunk is cited by its nearest preceding chapter start. This is chapter-level, not exact-second.
-- 4 of 5 episodes have chapter headings. eliezer-yudkowsky has no timestamps anywhere, so its chunks carry None and show as "timestamp unavailable". Nothing shows 00:00:00 unless the chapter really starts there.
+- Transcript headings carry the chapter start ("00:34:02 - title"). A chunk is cited by its nearest preceding chapter start. Chapter-level, not exact-second.
+- 4 of 5 episodes have chapter headings. eliezer-yudkowsky has no chapter headings, so its chunks carry chapter = None and show as "chapter unavailable". Nothing shows 00:00:00 unless the chapter really starts there.
 
-## Retrieval
-- 639 chunks of 200 words from 5 episodes, BM25 in stdlib (src/bm25v2.py), 12 hand-written queries (src/eval2.py). Queries are paraphrases that avoid chapter-title wording, and chapter headings are excluded from chunk text so titles do not leak.
-- Score: the top result must be the right episode and the right chapter.
-  - Top-1: 7/12. Top-3: 7/12.
-  - The misses are mostly lexical: the query wording differs from the speakers' words. "prices flat while models improve" misses "flat token prices"; "farming shorter and sicker" misses "agriculture"; "schools designed around the average student" returned a Yudkowsky chunk (wrong episode).
-  - Three misses still landed in the right episode and a neighbouring chapter.
-- Caveats: 12 queries, one author, no confidence interval. Gold chapters were picked by title, not by reading each passage. Treat 7/12 as a rough baseline.
+## Retrieval (BM25, stdlib, 639 chunks of 200 words, 12 queries)
+- Top-1: 7/12. Top-3: 7/12 (right episode and the chapter that the gold title named).
+- Of the 5 misses, 4 returned the right episode (wrong chapter) and 1 returned the wrong episode (a Yudkowsky chunk for "schools designed around the average student").
+- The gold chapters were picked from chapter titles, not from reading the passages. E3 validates them.
 
-## Next, one bounded step
-Try a small local embedding model on the same 12 queries and compare against this baseline, plus a simple hybrid (BM25 + embeddings). Only then add an SLM answer step with citations.
+## Corrections made after review
+1. The first version of this file said three misses were in the right episode. The right count is four (see above).
+2. It said the Yudkowsky episode "has no timestamps anywhere". It has no chapter headings, but its speaker lines carry inline times like "2:13:00". Chapter-level citation stays None for that episode; inline times are a possible finer-grained citation for later.
