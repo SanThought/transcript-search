@@ -9,7 +9,7 @@ Every attempt is recorded here, including failures.
 - Result: failed. No account cookies are exported. Next: small browser-based pilot (a few videos, low request rate), then chunk, embed, retrieve.
 
 ## Open questions
-- AIE: resolved 2026-11-15 = AI Engineer channel (@aiDotEngineer, ai.engineer). See sources.md.
+- AIE: UNRESOLVED 2026-11-15. Two verified channels match "the AI Engineering channel" (@aiDotEngineer and @AIEngineeringLife); owner pick pending. See sources.md.
 - AI Explained and AIE transcript route: still blocked from the sandbox; bounded browser pilot is the next idea.
 
 
