@@ -9,5 +9,9 @@ Every attempt is recorded here, including failures.
 - Result: failed. No account cookies are exported. Next: small browser-based pilot (a few videos, low request rate), then chunk, embed, retrieve.
 
 ## Open questions
-- AIE: which channel? Not assumed to be AI Explained.
-- Sources to verify from official channel pages: AI Explained, Dwarkesh Patel.
+- AIE: resolved 2026-11-15 = AI Engineer channel (@aiDotEngineer, ai.engineer). See sources.md.
+- AI Explained and AIE transcript route: still blocked from the sandbox; bounded browser pilot is the next idea.
+
+
+## 2026-11-15 - E4: neural embedder (bge-small-en-v1.5, fastembed/ONNX, CPU)
+See e4-neural-embedder.md. Chapter top-1 10/12 vs BM25 8/12 on the validated 12-query set.
