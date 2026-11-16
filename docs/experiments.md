@@ -15,3 +15,6 @@ Every attempt is recorded here, including failures.
 
 ## 2026-11-15 - E4: neural embedder (bge-small-en-v1.5, fastembed/ONNX, CPU)
 See e4-neural-embedder.md. Chapter top-1 10/12 vs BM25 8/12 on the validated 12-query set.
+
+## 2026-11-15 - E5: SLM answer-step feasibility (Qwen3-0.6B int4, onnxruntime-genai, CPU)
+Negative result, documented in e5-slm-answer-step-feasibility.md: runs at the memory edge of the 2 GB sandbox (two OOM kills, mitigations found) and 0.6B output quality is below bar (circular reasoning or excerpt parroting). Retrieval + citations (E4) stays the product; answer step needs a bigger model than this sandbox fits, or the owners Linux machine.
