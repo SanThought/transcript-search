@@ -1,2 +1,0 @@
-numpy
-fastembed  # E4 embed_eval.py only; downloads a ~33 MB quantized ONNX model on first run
