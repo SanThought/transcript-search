@@ -7,7 +7,7 @@ Search podcast and video transcripts with retrieval, then (later) small local mo
 - E4: neural embedding retriever (bge-small-en-v1.5, local CPU) beats the BM25 baseline
   on the validated 12-query set: chapter top-1 10/12 vs 8/12. See docs/e4-neural-embedder.md.
 - AI Explained: YouTube only; caption fetch is blocked from the sandbox (see docs/experiments.md).
-- AIE: identified as the AI Engineer channel (@aiDotEngineer, ai.engineer). See docs/sources.md.
+- AIE: unresolved. Two channels match "the AI Engineering channel"; waiting on the owner to pick. See docs/sources.md.
 
 ## Run
     pip install numpy
