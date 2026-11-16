@@ -36,4 +36,4 @@ missed at top-3 by BM25.
 ## Not done
 - SLM answer/citation step on top of retrieved chunks.
 - Larger, harder query set (paraphrases, cross-chapter questions).
-- AI Explained and AIE ingestion (AIE channel identified; transcript route still open).
+- AI Explained and AIE ingestion (AIE identity still unresolved between two candidate channels; transcript routes blocked).
